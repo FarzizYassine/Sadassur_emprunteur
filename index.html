@@ -1,0 +1,3886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADASSUR - Nouveau Projet Emprunteur</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #366871;
+            --primary-dark: #2a535a;
+            --primary-light: #4a7d88;
+            --secondary: #4ecdc4;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border: #dee2e6;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --loan-color: #36b37e;
+            --loan-light: #f0f9ff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-fast: all 0.2s ease;
+            --transition-slow: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 60px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-slow);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .sidebar:hover {
+            width: 220px;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 70px;
+            height: 70px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sidebar:hover .logo-container {
+            justify-content: flex-start;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 3px;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.2s;
+        }
+
+        .sidebar:hover .logo-text {
+            opacity: 1;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: 15px 0;
+            overflow: hidden;
+        }
+
+        .sidebar:hover .sidebar-menu {
+            overflow-y: auto;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .menu-section {
+            margin-bottom: 20px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 15px 8px;
+            opacity: 0;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: opacity 0.3s ease 0.3s;
+            text-align: center;
+        }
+
+        .sidebar:hover .menu-title {
+            opacity: 0.7;
+            text-align: left;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            margin-bottom: 2px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            border-radius: 0;
+            margin: 0;
+            justify-content: center;
+            min-height: 44px;
+        }
+
+        .sidebar:hover .menu-link {
+            justify-content: flex-start;
+            padding: 10px 15px;
+        }
+
+        .menu-link:hover, .menu-link.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .menu-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 40%;
+            width: 3px;
+            background-color: var(--secondary);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .menu-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            margin-right: 0;
+            flex-shrink: 0;
+        }
+
+        .sidebar:hover .menu-icon {
+            margin-right: 12px;
+        }
+
+        .menu-text {
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.1s;
+            overflow: hidden;
+        }
+
+        .sidebar:hover .menu-text {
+            opacity: 1;
+        }
+
+        .menu-badge {
+            margin-left: auto;
+            background-color: var(--accent);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.4s;
+        }
+
+        .sidebar:hover .menu-badge {
+            opacity: 1;
+        }
+
+        .sidebar-footer {
+            padding: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-footer-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .sidebar-footer-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 60px;
+            transition: var(--transition-slow);
+            min-height: 100vh;
+        }
+
+        .sidebar:hover ~ .main-content {
+            margin-left: 220px;
+        }
+
+        /* Topbar */
+        .topbar {
+            background-color: white;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--loan-color);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .topbar-item {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .topbar-icon {
+            font-size: 18px;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-icon:hover {
+            background-color: var(--light-gray);
+            color: var(--loan-color);
+        }
+
+        .topbar-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--accent);
+            color: white;
+            font-size: 9px;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            padding: 0 4px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .user-profile:hover {
+            background-color: var(--light-gray);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .user-role {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+            margin-top: 5px;
+            border: 1px solid var(--border);
+            transform: translateY(-10px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .dropdown-menu.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .dropdown-header {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            background-color: var(--light);
+        }
+
+        .dropdown-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-user .user-avatar {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+
+        .dropdown-user-info .user-name {
+            font-size: 14px;
+        }
+
+        .dropdown-user-info .user-role {
+            font-size: 12px;
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-gray);
+            color: var(--primary);
+            padding-left: 20px;
+        }
+
+        .dropdown-item i {
+            width: 18px;
+            color: var(--gray);
+        }
+
+        .dropdown-item:hover i {
+            color: var(--primary);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background-color: var(--border);
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 8px;
+            transition: var(--transition);
+            font-size: 16px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .progress-step.active .step-circle {
+            background-color: var(--loan-color);
+            border-color: var(--loan-color);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(54, 179, 126, 0.3);
+        }
+
+        .progress-step.completed .step-circle {
+            background-color: var(--loan-color);
+            border-color: var(--loan-color);
+            color: white;
+            animation: pulse 0.6s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-step.completed .step-circle::after {
+            content: '✓';
+            font-size: 18px;
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-align: center;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .progress-step.active .step-label {
+            color: var(--loan-color);
+            font-weight: 600;
+        }
+
+        /* Form Steps */
+        .form-step {
+            display: none;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 20px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .form-step.active {
+            display: block;
+            animation: slideInUp 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .step-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--loan-light);
+            color: var(--loan-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .step-description {
+            color: var(--gray);
+            font-size: 13px;
+            margin-top: 5px;
+            margin-left: 40px;
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--loan-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 13px;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--loan-color);
+            box-shadow: 0 0 0 3px rgba(54, 179, 126, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin: 0;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .radio-option label, .checkbox-option label {
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .radio-option:hover label, .checkbox-option:hover label {
+            color: var(--loan-color);
+        }
+
+        /* Contact Type Switcher */
+        .contact-type-switcher {
+            display: flex;
+            background-color: var(--light);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+
+        .contact-type-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--gray);
+        }
+
+        .contact-type-btn.active {
+            background-color: white;
+            color: var(--loan-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-type-btn i {
+            font-size: 14px;
+        }
+
+        /* Contact type specific styles */
+        .contact-type-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-type-content.active {
+            display: block;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-label {
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--dark);
+            min-width: 40px;
+        }
+
+        .toggle-container {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-container input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--loan-color);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Loan Sections */
+        .loan-section {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .loan-section:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .loan-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .loan-title {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remove-loan {
+            background-color: var(--light-gray);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .remove-loan:hover {
+            background-color: var(--danger);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* Guarantee Options */
+        .guarantee-options {
+            margin-top: 15px;
+        }
+
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .guarantee-item {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 15px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .guarantee-item:hover {
+            border-color: var(--loan-color);
+            background-color: var(--loan-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .guarantee-item.selected {
+            border-color: var(--loan-color);
+            background-color: var(--loan-light);
+        }
+
+        .guarantee-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guarantee-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .guarantee-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .guarantee-option input {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .guarantee-option label {
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Navigation Buttons */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            white-space: nowrap;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background-color: var(--loan-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2e9c6d;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-info {
+            background-color: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 15px;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background-color: var(--light-gray);
+            color: var(--dark);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 220px;
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .sidebar:hover ~ .main-content,
+            .main-content {
+                margin-left: 0 !important;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex !important;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guarantee-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                padding: 12px;
+            }
+
+            .form-step {
+                padding: 20px;
+            }
+
+            .progress-steps {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .progress-steps::before {
+                display: none;
+            }
+
+            .progress-step {
+                flex-direction: row;
+                width: 100%;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .step-label {
+                text-align: left;
+            }
+
+            .form-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-navigation .btn {
+                width: 100%;
+            }
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background-color: var(--loan-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            z-index: 3000;
+            border-left: 4px solid var(--loan-color);
+        }
+
+        .toast.success {
+            border-left-color: var(--loan-color);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast.info {
+            border-left-color: var(--info);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Animation for form sections */
+        .form-group {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Custom select styling */
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+            padding-right: 36px;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-select:hover {
+            border-color: var(--loan-color);
+        }
+
+        /* Custom checkbox and radio */
+        input[type="checkbox"], input[type="radio"] {
+            accent-color: var(--loan-color);
+        }
+
+        /* Floating labels effect */
+        .form-group.focused .form-label {
+            color: var(--loan-color);
+        }
+
+        /* Add borrower/co-borrower animation */
+        #borrower-content, #co-borrower-content, #loan-content-1 {
+            animation: slideDown 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                max-height: 0;
+                opacity: 0;
+            }
+            to {
+                max-height: 1000px;
+                opacity: 1;
+            }
+        }
+
+        /* Styles pour le nouveau sélecteur de projet */
+        .form-item-general-wrapper-project {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-item-general-wrapper-project .control-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 13px;
+        }
+
+        .form-item-general-wrapper-project .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            transition: var(--transition);
+            background-color: white;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+            padding-right: 36px;
+            appearance: none;
+        }
+
+        .form-item-general-wrapper-project .form-control:focus {
+            outline: none;
+            border-color: var(--loan-color);
+            box-shadow: 0 0 0 3px rgba(54, 179, 126, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-img">
+                        <img src="logo.jpg" alt="Logo SADASSUR" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23366871%22/%3E%3Ctext x=%2250%22 y=%2260%22 font-family=%22Arial%22 font-size=%2230%22 fill=%22white%22 text-anchor=%22middle%22%3ESA%3C/text%3E%3C/svg%3E';">
+                    </div>
+                    <div class="logo-text">SADASSUR</div>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-section">
+                    <h3 class="menu-title">Gestion Commerciale</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <a href="index.html" class="menu-link">
+                                <i class="fas fa-tasks menu-icon"></i>
+                                <span class="menu-text">Projets</span>
+                                <span class="menu-badge" id="projects-count">24</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-file-contract menu-icon"></i>
+                                <span class="menu-text">Contrats</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-calendar-check menu-icon"></i>
+                                <span class="menu-text">Rendez-vous</span>
+                                <span class="menu-badge" id="appointments-count">3</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-chart-line menu-icon"></i>
+                                <span class="menu-text">Tableau de bord</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="menu-section">
+                    <h3 class="menu-title">Nouveaux Projets</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <a href="sante.html" class="menu-link">
+                                <i class="fas fa-heartbeat menu-icon"></i>
+                                <span class="menu-text">Santé</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="auto.html" class="menu-link">
+                                <i class="fas fa-car menu-icon"></i>
+                                <span class="menu-text">Auto</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="emprunteur.html" class="menu-link active">
+                                <i class="fas fa-hand-holding-usd menu-icon"></i>
+                                <span class="menu-text">Emprunteur</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link" id="other-project-types">
+                                <i class="fas fa-plus-circle menu-icon"></i>
+                                <span class="menu-text">Autre...</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="menu-section">
+                    <h3 class="menu-title">Outils</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-calendar-alt menu-icon"></i>
+                                <span class="menu-text">Agenda</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-book menu-icon"></i>
+                                <span class="menu-text">Catalogue</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-phone-alt menu-icon"></i>
+                                <span class="menu-text">Appels</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#" class="menu-link">
+                                <i class="fas fa-envelope menu-icon"></i>
+                                <span class="menu-text">Messagerie</span>
+                                <span class="menu-badge" id="messages-count">5</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="sidebar-footer-btn" title="Paramètres">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="sidebar-footer-btn" title="Aide">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <button class="sidebar-footer-btn" id="fullscreen-toggle" title="Plein écran">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="sidebar-footer-btn" title="Déconnexion">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Nouveau Projet - Assurance Emprunteur</h1>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="topbar-item" id="notification-icon">
+                        <div class="topbar-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <span class="topbar-badge" id="notification-badge">3</span>
+                    </div>
+                    
+                    <div class="topbar-item" id="messages-icon">
+                        <div class="topbar-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <span class="topbar-badge" id="messages-badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="user-profile-dropdown">
+                        <div class="user-avatar">YF</div>
+                        <div class="user-info">
+                            <div class="user-name">Yassine F.</div>
+                            <div class="user-role">Conseiller</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="dropdown-menu" id="user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="dropdown-user">
+                                    <div class="user-avatar">YF</div>
+                                    <div class="dropdown-user-info">
+                                        <div class="user-name">Yassine F.</div>
+                                        <div class="user-role">Conseiller</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                <span>Mon profil</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Paramètres</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Aide</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area - Formulaire en étapes -->
+            <div class="content-area">
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="progress-step active" id="step-indicator-1">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Informations<br>du projet</div>
+                    </div>
+                    <div class="progress-step" id="step-indicator-2">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Informations<br>de contact</div>
+                    </div>
+                    <div class="progress-step" id="step-indicator-3">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Détails du prêt<br>& garanties</div>
+                    </div>
+                    <div class="progress-step" id="step-indicator-4">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Validation<br>finale</div>
+                    </div>
+                </div>
+
+                <!-- Formulaire en étapes -->
+                <form id="loan-project-form">
+                    <!-- Étape 1: Informations du projet -->
+                    <div class="form-step active" id="step-1">
+                        <div class="step-header">
+                            <h2 class="step-title">
+                                <span class="step-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </span>
+                                Informations du projet
+                            </h2>
+                            <p class="step-description">Renseignez les informations générales sur ce nouveau projet d'assurance emprunteur</p>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-cog"></i>
+                                Configuration du projet
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label required">Démarche commerciale</label>
+                                    <select class="form-select" id="commercial-approach" required>
+                                        <option value="">- Choisir -</option>
+                                        <option value="new-contract">Nouveau contrat</option>
+                                        <option value="competitor-switch">Reprise d'un contrat concurrent</option>
+                                        <option value="replacement">Replacement d'un contrat du cabinet</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Projet prioritaire</label>
+                                    <div class="toggle-switch">
+                                        <span class="toggle-label">Non</span>
+                                        <label class="toggle-container">
+                                            <input type="checkbox" id="priority-project">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <span class="toggle-label">Oui</span>
+                                    </div>
+                                    <div class="form-hint">Cochez si ce projet nécessite une attention particulière</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Date d'effet souhaitée</label>
+                                    <input type="date" class="form-input" id="effective-date" value="2025-01-05">
+                                    <div class="form-hint">La date à laquelle la couverture devrait commencer</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-users"></i>
+                                Attribution
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Commercial</label>
+                                    <select class="form-select" id="commercial-select">
+                                        <option value="yassinef" selected>Yassine F.</option>
+                                        <option value="user1">Commercial 1</option>
+                                        <option value="user2">Commercial 2</option>
+                                        <option value="user3">Commercial 3</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Souscripteur</label>
+                                    <select class="form-select" id="subscriber-select">
+                                        <option value="yassinef" selected>Yassine F.</option>
+                                        <option value="user1">Souscripteur 1</option>
+                                        <option value="user2">Souscripteur 2</option>
+                                        <option value="user3">Souscripteur 3</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Gestionnaire</label>
+                                    <select class="form-select" id="manager-select">
+                                        <option value="yassinef" selected>Yassine F.</option>
+                                        <option value="user1">Gestionnaire 1</option>
+                                        <option value="user2">Gestionnaire 2</option>
+                                        <option value="user3">Gestionnaire 3</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-info-circle"></i>
+                                Détails supplémentaires
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Statut</label>
+                                    <select class="form-select" id="project-status">
+                                        <option value="to-process" selected>Projet à traiter</option>
+                                        <option value="in-progress">En cours</option>
+                                        <option value="waiting">En attente</option>
+                                        <option value="completed">Terminé</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Date de signature</label>
+                                    <input type="date" class="form-input" id="signature-date">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Origine</label>
+                                    <select class="form-select" id="project-origin">
+                                        <option value="">- Choisir -</option>
+<option value="bo" selected="selected">Back-office</option>
+<option value="website">Site web</option>
+<option value="prescription">Prescription</option>
+<option value="Assurland">Assurland</option>
+<option value="Assurland Decennale">Assurland Decennale</option>
+<option value="AssurProspect">AssurProspect</option>
+<option value="Auto Classique Marmande">Auto Classique Marmande</option>
+<option value="Chiens Chats Marmande">Chiens Chats Marmande</option>
+<option value="Comparadise 2">Comparadise 2</option>
+<option value="Comparadise Emprunteur">Comparadise Emprunteur</option>
+<option value="Decennale Marmande">Decennale Marmande</option>
+<option value="DevisProx Decennale">DevisProx Decennale</option>
+<option value="Fichier Leads Froids Santé">Fichier Leads Froids Santé</option>
+<option value="Flottes Marmande">Flottes Marmande</option>
+<option value="Leads Actif Santé -55 Comparadise">Leads Actif Santé -55 Comparadise</option>
+<option value="Leads Sénior Comparadise">Leads Sénior Comparadise</option>
+<option value="Leads TNS Comparadise">Leads TNS Comparadise</option>
+<option value="Meilleur taux Décennale">Meilleur taux Décennale</option>
+<option value="Meilleurtaux">Meilleurtaux</option>
+<option value="Meilleurtaux Moto">Meilleurtaux Moto</option>
+<option value="Meilleurtaux RAG 2">Meilleurtaux RAG 2</option>
+<option value="Meilleurtaux Santé Sénior">Meilleurtaux Santé Sénior</option>
+<option value="RC Decennale Comparadise">RC Decennale Comparadise</option>
+<option value="Santé Sénior Marmande">Santé Sénior Marmande</option>
+<option value="TAXI VTC Marmande">TAXI VTC Marmande</option>
+<option value="Visibilitie Emprunteur">Visibilitie Emprunteur</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Banque</label>
+                                    <input type="text" class="form-input" id="bank" list="bank-list" placeholder="Saisir ou choisir">
+                                    <datalist id="bank-list">
+                                        <option value="" selected="selected">- Choisir -</option>
+<option value="Banque inconnue">Banque inconnue</option>
+<option value="Action Logement">Action Logement</option>
+<option value="American Express">American Express</option>
+<option value="Arkea Banque Privée">Arkea Banque Privée</option>
+<option value="Axa Banque">Axa Banque</option>
+<option value="Banque Chaix">Banque Chaix</option>
+<option value="Banque Chalus">Banque Chalus</option>
+<option value="Banque Courtois">Banque Courtois</option>
+<option value="Banque de France">Banque de France</option>
+<option value="Banque de la Réunion">Banque de la Réunion</option>
+<option value="Banque de Saint-Pierre et Miquelon">Banque de Saint-Pierre et Miquelon</option>
+<option value="Banque de Savoie">Banque de Savoie</option>
+<option value="Banque des Antilles Françaises">Banque des Antilles Françaises</option>
+<option value="Banque Européenne du Crédit Mutuel">Banque Européenne du Crédit Mutuel</option>
+<option value="Banque Kolb">Banque Kolb</option>
+<option value="Banque Laydernier">Banque Laydernier</option>
+<option value="Banque Nuger">Banque Nuger</option>
+<option value="Banque Palatine">Banque Palatine</option>
+<option value="Banque Populaire | Alsace, Loraine et Champagne">Alsace, Loraine et Champagne</option>
+<option value="Banque Populaire | Aquitaine - Centre Atlantique">Aquitaine - Centre Atlantique</option>
+<option value="Banque Populaire | Auvergne - Rhône-Alpes">Auvergne - Rhône-Alpes</option>
+<option value="Banque Populaire | Bourgogne - Franche Comté">Bourgogne - Franche Comté</option>
+<option value="Banque Populaire | Grand Ouest">Grand Ouest</option>
+<option value="Banque Populaire | Méditerranée">Méditerranée</option>
+<option value="Banque Populaire | Nord">Nord</option>
+<option value="Banque Populaire | Occitane">Occitane</option>
+<option value="Banque Populaire | Rives de Paris">Rives de Paris</option>
+<option value="Banque Populaire | Sud">Sud</option>
+<option value="Banque Populaire | Val de France">Val de France</option>
+<option value="Banque Populaire | Autre">Autre</option>
+<option value="Banque Rhône-Alpes">Banque Rhône-Alpes</option>
+<option value="Banque Tarneaud">Banque Tarneaud</option>
+<option value="Barclays">Barclays</option>
+<option value="BBVA">BBVA</option>
+<option value="BCP">BCP</option>
+<option value="BforBank">BforBank</option>
+<option value="BNP Paribas">BNP Paribas</option>
+<option value="BNP Paribas Personal Finance">BNP Paribas Personal Finance</option>
+<option value="Boursorama Banque">Boursorama Banque</option>
+<option value="BPE (Banque Privée Européenne)">BPE (Banque Privée Européenne)</option>
+<option value="BPI">BPI</option>
+<option value="Bred">Bred</option>
+<option value="Bred Banque Privée">Bred Banque Privée</option>
+<option value="Caisse d'Epargne | Alsace">Alsace</option>
+<option value="Caisse d'Epargne | Aquitaine Poitou-Charentes">Aquitaine Poitou-Charentes</option>
+<option value="Caisse d'Epargne | Auvergne et du Limousin">Auvergne et du Limousin</option>
+<option value="Caisse d'Epargne | Bourgogne Franche-Comté">Bourgogne Franche-Comté</option>
+<option value="Caisse d'Epargne | Bretagne-Pays de Loire">Bretagne-Pays de Loire</option>
+<option value="Caisse d'Epargne | Côte d'Azur">Côte d'Azur</option>
+<option value="Caisse d'Epargne | Ile-de-France">Ile-de-France</option>
+<option value="Caisse d'Epargne | Languedoc Roussillon">Languedoc Roussillon</option>
+<option value="Caisse d'Epargne | Loire Drôme Ardèche">Loire Drôme Ardèche</option>
+<option value="Caisse d'Epargne | Loire-Centre">Loire-Centre</option>
+<option value="Caisse d'Epargne | Lorraine Champagne-Ardenne">Lorraine Champagne-Ardenne</option>
+<option value="Caisse d'Epargne | Midi-Pyrénées">Midi-Pyrénées</option>
+<option value="Caisse d'Epargne | Nord France Europe">Nord France Europe</option>
+<option value="Caisse d'Epargne | Normandie">Normandie</option>
+<option value="Caisse d'Epargne | Picardie">Picardie</option>
+<option value="Caisse d'Epargne | Provence-Alpes-Corse">Provence-Alpes-Corse</option>
+<option value="Caisse d'Epargne | Rhône Alpes">Rhône Alpes</option>
+<option value="Caisse d'Epargne">Autre</option>
+<option value="CAIXA">CAIXA</option>
+<option value="Carrefour Banque">Carrefour Banque</option>
+<option value="Casden">Casden</option>
+<option value="CCF">CCF</option>
+<option value="Cetelem">Cetelem</option>
+<option value="CIC | Est">Est</option>
+<option value="CIC | Ile-de-France">Ile-de-France</option>
+<option value="CIC | Lyonnaise de Banque">Lyonnaise de Banque</option>
+<option value="CIC | Nord-Ouest">Nord-Ouest</option>
+<option value="CIC | Ouest">Ouest</option>
+<option value="CIC | Sud-Ouest">Sud-Ouest</option>
+<option value="CIC">Autre</option>
+<option value="CIC Banque Privée">CIC Banque Privée</option>
+<option value="CIC Banque Transatlantique">CIC Banque Transatlantique</option>
+<option value="CFCAL">CFCAL</option>
+<option value="Cofidis">Cofidis</option>
+<option value="Compte Nickel">Compte Nickel</option>
+<option value="Créatis">Créatis</option>
+<option value="Crédit Agricole | Alpes Provence">Alpes Provence</option>
+<option value="Crédit Agricole | Alsace-Vosges">Alsace-Vosges</option>
+<option value="Crédit Agricole | Anjou-Maine">Anjou-Maine</option>
+<option value="Crédit Agricole | Aquitaine">Aquitaine</option>
+<option value="Crédit Agricole | Atlantique-Vendée">Atlantique-Vendée</option>
+<option value="Crédit Agricole | Brie-Picardie">Brie-Picardie</option>
+<option value="Crédit Agricole | Centre Est">Centre Est</option>
+<option value="Crédit Agricole | Centre France">Centre France</option>
+<option value="Crédit Agricole | Centre Loire">Centre Loire</option>
+<option value="Crédit Agricole | Centre Ouest">Centre Ouest</option>
+<option value="Crédit Agricole | Champagne Bourgogne">Champagne Bourgogne</option>
+<option value="Crédit Agricole | Charente-Maritime Deux-Sèvres">Charente-Maritime Deux-Sèvres</option>
+<option value="Crédit Agricole | Charente Périgord">Charente Périgord</option>
+<option value="Crédit Agricole | Corse">Corse</option>
+<option value="Crédit Agricole | Côtes d'Armor">Côtes d'Armor</option>
+<option value="Crédit Agricole | Finistère">Finistère</option>
+<option value="Crédit Agricole | Franche Comté">Franche Comté</option>
+<option value="Crédit Agricole | Guadeloupe">Guadeloupe</option>
+<option value="Crédit Agricole | Ile de France">Ile de France</option>
+<option value="Crédit Agricole | Ille-et-Vilaine">Ille-et-Vilaine</option>
+<option value="Crédit Agricole | Languedoc">Languedoc</option>
+<option value="Crédit Agricole | Loire Haute-Loire">Loire Haute-Loire</option>
+<option value="Crédit Agricole | Lorraine">Lorraine</option>
+<option value="Crédit Agricole | Martinique">Martinique</option>
+<option value="Crédit Agricole | Morbihan">Morbihan</option>
+<option value="Crédit Agricole | Nord de France">Nord de France</option>
+<option value="Crédit Agricole | Nord Midi Pyrénées">Nord Midi Pyrénées</option>
+<option value="Crédit Agricole | Nord-Est">Nord-Est</option>
+<option value="Crédit Agricole | Normandie">Normandie</option>
+<option value="Crédit Agricole | Normandie-Seine">Normandie-Seine</option>
+<option value="Crédit Agricole | Provence Côte d'Azur">Provence Côte d'Azur</option>
+<option value="Crédit Agricole | Pyrénées Gascogne">Pyrénées Gascogne</option>
+<option value="Crédit Agricole | Réunion">Réunion</option>
+<option value="Crédit Agricole | Savoie">Savoie</option>
+<option value="Crédit Agricole | Sud Méditerranée">Sud Méditerranée</option>
+<option value="Crédit Agricole | Sud Rhône Alpes">Sud Rhône Alpes</option>
+<option value="Crédit Agricole | Toulouse et Midi Toulousain">Toulouse et Midi Toulousain</option>
+<option value="Crédit Agricole | Tourraine-Poitou">Tourraine-Poitou</option>
+<option value="Crédit Agricole | Val de France">Val de France</option>
+<option value="Crédit Agricole | Autre">Autre</option>
+<option value="Crédit Commercial du Sud-Ouest (CCSO)">Crédit Commercial du Sud-Ouest (CCSO)</option>
+<option value="Crédit Coopératif">Crédit Coopératif</option>
+<option value="Crédit du Nord">Crédit du Nord</option>
+<option value="Crédit Foncier">Crédit Foncier</option>
+<option value="Crédit immobilier de France">Crédit immobilier de France</option>
+<option value="Crédit Lift">Crédit Lift</option>
+<option value="Crédit Maritime | Atlantique">Atlantique</option>
+<option value="Crédit Maritime | Bretagne Normandie">Bretagne Normandie</option>
+<option value="Crédit Maritime | Littoral du Sud-Ouest">Littoral du Sud-Ouest</option>
+<option value="Crédit Maritime | Région Nord">Région Nord</option>
+<option value="Crédit Mutuel | Sud-Ouest">Sud-Ouest</option>
+<option value="Crédit Mutuel | Bretagne">Bretagne</option>
+<option value="Crédit Mutuel | Massif Central">Massif Central</option>
+<option value="Crédit Mutuel | Anjou">Anjou</option>
+<option value="Crédit Mutuel | Antilles-Guyane">Antilles-Guyane</option>
+<option value="Crédit Mutuel | Centre">Centre</option>
+<option value="Crédit Mutuel | Centre Est Europe">Centre Est Europe</option>
+<option value="Crédit Mutuel | Dauphine Vivaray">Dauphine Vivaray</option>
+<option value="Crédit Mutuel | Ile de France">Ile de France</option>
+<option value="Crédit Mutuel | Loire Atlantique - Centre-Ouest">Loire Atlantique - Centre-Ouest</option>
+<option value="Crédit Mutuel | Maine-Anjou, Basse Normandie">Maine-Anjou, Basse Normandie</option>
+<option value="Crédit Mutuel | Méditerranéen">Méditerranéen</option>
+<option value="Crédit Mutuel | Midi-Atlantique">Midi-Atlantique</option>
+<option value="Crédit Mutuel | Nord-Europe">Nord-Europe</option>
+<option value="Crédit Mutuel | Normandie">Normandie</option>
+<option value="Crédit Mutuel | Océan">Océan</option>
+<option value="Crédit Mutuel | Savoie-Mont Blanc">Savoie-Mont Blanc</option>
+<option value="Crédit Mutuel | Sud-Est">Sud-Est</option>
+<option value="Crédit Mutuel | Autre">Autre</option>
+<option value="Crédit Mutuel ARKEA">Crédit Mutuel ARKEA</option>
+<option value="Crédit Social des Fonctionnaires">Crédit Social des Fonctionnaires</option>
+<option value="e.LCL">e.LCL</option>
+<option value="Fortuneo Banque">Fortuneo Banque</option>
+<option value="Gan">Gan</option>
+<option value="Groupama">Groupama</option>
+<option value="Hello bank !">Hello bank !</option>
+<option value="HSBC">HSBC</option>
+<option value="ING Direct">ING Direct</option>
+<option value="La Banque Postale">La Banque Postale</option>
+<option value="LCL">LCL</option>
+<option value="MAIF Parnasse">MAIF Parnasse</option>
+<option value="Milleis">Milleis</option>
+<option value="Monabanq">Monabanq</option>
+<option value="My Money Bank">My Money Bank</option>
+<option value="NATIXIS">NATIXIS</option>
+<option value="PSA Banque">PSA Banque</option>
+<option value="RCI">RCI</option>
+<option value="Rothschild Martin Maurel">Rothschild Martin Maurel</option>
+<option value="SBE">SBE</option>
+<option value="Société Générale">Société Générale</option>
+<option value="Socram Banque">Socram Banque</option>
+<option value="Société Marseillaise de Crédit">Société Marseillaise de Crédit</option>
+                                    </datalist>
+                                </div>
+                                
+                                <!-- Nouveau sélecteur de projet ajouté ici -->
+                                <div class="form-item form-item-general-wrapper-project form-type-select form-group">
+                                    <label class="control-label" for="edit-general-wrapper-project">Projet</label>
+                                    <select class="form-control form-select" id="edit-general-wrapper-project" name="general[wrapper][project]">
+                                        <option value="" selected="selected">- Choisir -</option>
+                                        <option value="ResidencePrincipale">Résidence principale</option>
+                                        <option value="ResidenceSecondaire">Résidence secondaire</option>
+                                        <option value="Travaux">Travaux immobiliers</option>
+                                        <option value="InvestissementLocatifHabitation">Investissement locatif pour habitation</option>
+                                        <option value="PretProfessionnel">Prêt professionnel</option>
+                                        <option value="CreditConsommation">Crédit à la consommation</option>
+                                        <option value="Autre">Autre</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <div></div>
+                            <button type="button" class="btn btn-primary" id="next-step-1">
+                                Suivant <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2: Informations de contact -->
+                    <div class="form-step" id="step-2">
+                        <div class="step-header">
+                            <h2 class="step-title">
+                                <span class="step-icon">
+                                    <i class="fas fa-user-circle"></i>
+                                </span>
+                                Informations de contact
+                            </h2>
+                            <p class="step-description">Renseignez les informations de l'emprunteur et du co-emprunteur</p>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-address-card"></i>
+                                Coordonnées
+                            </h3>
+                            
+                            <!-- Switcher pour le type de contact -->
+                            <div class="contact-type-switcher">
+                                <button type="button" class="contact-type-btn active" data-type="individual">
+                                    <i class="fas fa-user"></i>
+                                    Personne physique
+                                </button>
+                                <button type="button" class="contact-type-btn" data-type="company">
+                                    <i class="fas fa-building"></i>
+                                    Personne morale
+                                </button>
+                            </div>
+                            
+                            <!-- Personne physique -->
+                            <div class="contact-type-content active" id="individual-fields">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Civilité</label>
+                                        <select class="form-select" id="individual-title">
+                                            <option value="">- Choisir -</option>
+                                            <option value="mr">Monsieur</option>
+                                            <option value="mrs">Madame</option>
+                                            <option value="miss">Mademoiselle</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label required">Nom de famille</label>
+                                        <input type="text" class="form-input" id="individual-last-name" placeholder="Dupont" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Prénom</label>
+                                        <input type="text" class="form-input" id="individual-first-name" placeholder="Jean">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+    <label class="form-label">Nombre d'enfants à charge</label>
+    <select class="form-select" id="children-count">
+        <option value="">- Choisir -</option>
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5+</option>
+    </select>
+</div>
+                            <!-- Personne morale -->
+                            <div class="contact-type-content" id="company-fields">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label required">Raison sociale</label>
+                                        <input type="text" class="form-input" id="company-name" placeholder="SARL Dupont">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Forme juridique</label>
+                                        <select class="form-select" id="company-legal-form">
+                                            <option value="">- Choisir -</option>
+                                            <option value="sarl">SARL</option>
+                                            <option value="sas">SAS</option>
+                                            <option value="sa">SA</option>
+                                            <option value="eurl">EURL</option>
+                                            <option value="sasu">SASU</option>
+                                            <option value="sci">SCI</option>
+                                            <option value="autre">Autre</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Date de création</label>
+                                        <input type="date" class="form-input" id="company-creation-date" placeholder="06/12/2025">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">N° SIRET</label>
+                                        <input type="text" class="form-input" id="company-siret" placeholder="123 456 789 00012">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Code APE</label>
+                                        <input type="text" class="form-input" id="company-ape" placeholder="6201Z">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Nombre d'employés</label>
+                                        <input type="number" class="form-input" id="company-employees" placeholder="0">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Convention collective</label>
+                                        <input type="text" class="form-input" id="company-collective" placeholder="Convention collective">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Activité</label>
+                                        <input type="text" class="form-input" id="company-activity" placeholder="Activité principale">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Chiffre d'affaires</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="company-turnover" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Fonction dans l'entreprise</label>
+                                        <input type="text" class="form-input" id="company-function" placeholder="Directeur">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Champs communs -->
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Adresse</label>
+                                    <input type="text" class="form-input" id="address" placeholder="123 Rue de la République">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Complément d'adresse</label>
+                                    <input type="text" class="form-input" id="address-complement" placeholder="Appartement 45">
+                                </div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label required">Code postal</label>
+                                    <input type="text" class="form-input" id="zip-code" placeholder="75001" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label required">Ville</label>
+                                    <input type="text" class="form-input" id="city" placeholder="Paris" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label required">Pays</label>
+                                    <select class="form-select" id="country" required>
+                                        <option value="france" selected>France</option>
+                                        <option value="belgium">Belgique</option>
+                                        <option value="switzerland">Suisse</option>
+                                        <option value="luxembourg">Luxembourg</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Téléphone principal</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <select class="form-select" id="phone1-code" style="width: 80px;">
+                                            <option value="33" selected>+33</option>
+                                            <option value="32">+32</option>
+                                            <option value="41">+41</option>
+                                        </select>
+                                        <input type="tel" class="form-input" id="phone1" placeholder="6 12 34 56 78">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Téléphone secondaire</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <select class="form-select" id="phone2-code" style="width: 80px;">
+                                            <option value="33" selected>+33</option>
+                                            <option value="32">+32</option>
+                                            <option value="41">+41</option>
+                                        </select>
+                                        <input type="tel" class="form-input" id="phone2" placeholder="6 12 34 56 78">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" id="email" placeholder="jean.dupont@email.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="loan-section" id="borrower-section">
+                            <div class="loan-header">
+                                <h3 class="loan-title">
+                                    <i class="fas fa-user-tie"></i>
+                                    Emprunteur
+                                </h3>
+                                <button type="button" class="btn btn-primary" id="add-borrower-btn">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                            
+                            <div id="borrower-content" style="display: none;">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Civilité</label>
+                                        <select class="form-select" id="borrower-title">
+                                            <option value="">- Choisir -</option>
+                                            <option value="mr">Monsieur</option>
+                                            <option value="mrs">Madame</option>
+                                            <option value="miss">Mademoiselle</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Nom de famille</label>
+                                        <input type="text" class="form-input" id="borrower-last-name" placeholder="Dupont">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Prénom</label>
+                                        <input type="text" class="form-input" id="borrower-first-name" placeholder="Jean">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-input" id="borrower-email" placeholder="jean.dupont@email.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Date de naissance</label>
+                                        <input type="date" class="form-input" id="borrower-birthdate">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">État civil</label>
+                                        <select class="form-select" id="borrower-marital-status">
+                                            <option value="">- Choisir -</option>
+                                            <option value="single">Célibataire</option>
+                                            <option value="married">Marié(e)</option>
+                                            <option value="divorced">Divorcé(e)</option>
+                                            <option value="widowed">Veuf/Veuve</option>
+                                            <option value="pacs">PACS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Fumeur ?</label>
+                                        <select class="form-select" id="borrower-smoker">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Catégorie professionnelle</label>
+                                        <select class="form-select" id="borrower-professional-category">
+                                            <option value="">- Choisir -</option>
+                                            <option value="employee">Salarié</option>
+                                            <option value="executive">Cadre</option>
+                                            <option value="self-employed">Indépendant</option>
+                                            <option value="civil-servant">Fonctionnaire</option>
+                                            <option value="retired">Retraité</option>
+                                            <option value="unemployed">Sans emploi</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Profession</label>
+                                        <input type="text" class="form-input" id="borrower-profession" placeholder="Ingénieur">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Déplacements pro ?</label>
+                                        <select class="form-select" id="borrower-travel">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Manutention ?</label>
+                                        <select class="form-select" id="borrower-handling">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Travail en hauteur ?</label>
+                                        <select class="form-select" id="borrower-height-work">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Total des encours assurés</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="borrower-outstanding" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                                        </div>
+                                        <div class="form-hint">Cumul du restant dû assuré de chaque crédit immobilier</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="loan-section" id="co-borrower-section">
+                            <div class="loan-header">
+                                <h3 class="loan-title">
+                                    <i class="fas fa-user-friends"></i>
+                                    Co-emprunteur
+                                </h3>
+                                <button type="button" class="btn btn-primary" id="add-co-borrower-btn">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                            
+                            <div id="co-borrower-content" style="display: none;">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Civilité</label>
+                                        <select class="form-select" id="co-borrower-title">
+                                            <option value="">- Choisir -</option>
+                                            <option value="mr">Monsieur</option>
+                                            <option value="mrs">Madame</option>
+                                            <option value="miss">Mademoiselle</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Nom de famille</label>
+                                        <input type="text" class="form-input" id="co-borrower-last-name" placeholder="Martin">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Prénom</label>
+                                        <input type="text" class="form-input" id="co-borrower-first-name" placeholder="Marie">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-input" id="co-borrower-email" placeholder="marie.martin@email.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Date de naissance</label>
+                                        <input type="date" class="form-input" id="co-borrower-birthdate">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Fumeur ?</label>
+                                        <select class="form-select" id="co-borrower-smoker">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Catégorie professionnelle</label>
+                                        <select class="form-select" id="co-borrower-professional-category">
+                                            <option value="">- Choisir -</option>
+                                            <option value="employee">Salarié</option>
+                                            <option value="executive">Cadre</option>
+                                            <option value="self-employed">Indépendant</option>
+                                            <option value="civil-servant">Fonctionnaire</option>
+                                            <option value="retired">Retraité</option>
+                                            <option value="unemployed">Sans emploi</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Profession</label>
+                                        <input type="text" class="form-input" id="co-borrower-profession" placeholder="Profession">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Déplacements pro ?</label>
+                                        <select class="form-select" id="co-borrower-travel">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Manutention ?</label>
+                                        <select class="form-select" id="co-borrower-handling">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Travail en hauteur ?</label>
+                                        <select class="form-select" id="co-borrower-height-work">
+                                            <option value="unknown" selected>Non communiqué</option>
+                                            <option value="yes">Oui</option>
+                                            <option value="no">Non</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Total des encours assurés</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="co-borrower-outstanding" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                                        </div>
+                                        <div class="form-hint">Cumul du restant dû assuré de chaque crédit immobilier</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" id="prev-step-2">
+                                <i class="fas fa-arrow-left"></i> Précédent
+                            </button>
+                            <button type="button" class="btn btn-primary" id="next-step-2">
+                                Suivant <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3: Détails du prêt et garanties -->
+                    <div class="form-step" id="step-3">
+                        <div class="step-header">
+                            <h2 class="step-title">
+                                <span class="step-icon">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </span>
+                                Détails du prêt et garanties
+                            </h2>
+                            <p class="step-description">Renseignez les détails du prêt et les garanties requises</p>
+                        </div>
+
+                        <div class="loan-section" id="loan-section-1">
+                            <div class="loan-header">
+                                <h3 class="loan-title">
+                                    <i class="fas fa-home"></i>
+                                    Prêt 1
+                                </h3>
+                                <button type="button" class="btn btn-primary" id="add-loan-btn">
+                                    <i class="fas fa-plus"></i> Ajouter un prêt
+                                </button>
+                            </div>
+                            
+                            <div id="loan-content-1" style="display: none;">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Type de prêt</label>
+                                        <select class="form-select" id="loan1-type">
+                                            <option value="">- Choisir -</option>
+                                            <option value="mortgage">Prêt immobilier</option>
+                                            <option value="consumer">Crédit à la consommation</option>
+                                            <option value="professional">Prêt professionnel</option>
+                                            <option value="Prêt à taux zéro">Prêt à taux zéro</option>
+                                            <option value="other">Autre</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Capital restant dû</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="loan1-outstanding" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Taux du prêt</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="loan1-rate" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Durée restante</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="loan1-duration" placeholder="0" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">mois</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Date de début</label>
+                                        <input type="date" class="form-input" id="loan1-start-date">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Date de fin</label>
+                                        <input type="date" class="form-input" id="loan1-end-date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Garanties de l'emprunteur
+                            </h3>
+                            <p style="margin-bottom: 15px; color: var(--gray); font-size: 13px;">
+                                La banque requiert a priori les garanties suivantes : Décès / PTIA / IPT / ITT / Affections disco-vertébrales sans condition d'hospitalisation / Maladies psychiques sans condition d'hospitalisation.
+                            </p>
+                            
+                            <div class="guarantee-options">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label required">Quotité</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="borrower-quotity" value="100" min="0" max="100" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="guarantee-grid">
+                                    <div class="guarantee-item selected">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-skull-crossbones"></i>
+                                            Décès/PTIA
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="borrower-death" checked>
+                                            <label for="borrower-death">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item selected">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-wheelchair"></i>
+                                            IPT (Invalidité Permanente Totale)
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="borrower-ipt" checked>
+                                            <label for="borrower-ipt">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item selected">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-procedures"></i>
+                                            ITT (Invalidité Temporaire Totale)
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="borrower-itt" checked>
+                                            <label for="borrower-itt">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-user-injured"></i>
+                                            IPP (Invalidité Permanente Partielle)
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="borrower-ipp">
+                                            <label for="borrower-ipp">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-briefcase"></i>
+                                            Chômage
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="borrower-unemployment">
+                                            <label for="borrower-unemployment">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid" style="margin-top: 20px;">
+                                    <div class="form-group">
+                                        <label class="form-label required">Franchise</label>
+                                        <select class="form-select" id="borrower-franchise">
+                                            <option value="30">30 jours</option>
+                                            <option value="60">60 jours</option>
+                                            <option value="90" selected>90 jours</option>
+                                            <option value="180">180 jours</option>
+                                            <option value="360">360 jours</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Affections disco-vertébrales</label>
+                                        <select class="form-select" id="borrower-spinal">
+                                            <option value="no">Non</option>
+                                            <option value="yes-hospitalization">Oui, avec condition d'hospitalisation</option>
+                                            <option value="yes-no-hospitalization" selected>Oui, sans condition d'hospitalisation</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Maladies psychiques</label>
+                                        <select class="form-select" id="borrower-mental">
+                                            <option value="no">Non</option>
+                                            <option value="yes-hospitalization">Oui, avec condition d'hospitalisation</option>
+                                            <option value="yes-no-hospitalization" selected>Oui, sans condition d'hospitalisation</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section" id="co-borrower-guarantees" style="display: none;">
+                            <h3 class="section-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Garanties du co-emprunteur
+                            </h3>
+                            <p style="margin-bottom: 15px; color: var(--gray); font-size: 13px;">
+                                La banque requiert a priori les garanties suivantes : Décès / PTIA / IPT / ITT / Affections disco-vertébrales sans condition d'hospitalisation / Maladies psychiques sans condition d'hospitalisation.
+                            </p>
+                            
+                            <div class="guarantee-options">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label required">Quotité</label>
+                                        <div style="display: flex; align-items: center;">
+                                            <input type="number" class="form-input" id="co-borrower-quotity" value="100" min="0" max="100" style="border-radius: 6px 0 0 6px;">
+                                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="guarantee-grid">
+                                    <div class="guarantee-item selected">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-skull-crossbones"></i>
+                                            Décès/PTIA
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="co-borrower-death" checked>
+                                            <label for="co-borrower-death">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item selected">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-wheelchair"></i>
+                                            IPT (Invalidité Permanente Totale)
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="co-borrower-ipt" checked>
+                                            <label for="co-borrower-ipt">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item selected">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-procedures"></i>
+                                            ITT (Invalidité Temporaire Totale)
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="co-borrower-itt" checked>
+                                            <label for="co-borrower-itt">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-user-injured"></i>
+                                            IPP (Invalidité Permanente Partielle)
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="co-borrower-ipp">
+                                            <label for="co-borrower-ipp">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="guarantee-item">
+                                        <div class="guarantee-name">
+                                            <i class="fas fa-briefcase"></i>
+                                            Chômage
+                                        </div>
+                                        <div class="checkbox-option">
+                                            <input type="checkbox" id="co-borrower-unemployment">
+                                            <label for="co-borrower-unemployment">Garantie incluse</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid" style="margin-top: 20px;">
+                                    <div class="form-group">
+                                        <label class="form-label required">Franchise</label>
+                                        <select class="form-select" id="co-borrower-franchise">
+                                            <option value="30">30 jours</option>
+                                            <option value="60">60 jours</option>
+                                            <option value="90" selected>90 jours</option>
+                                            <option value="180">180 jours</option>
+                                            <option value="360">360 jours</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Affections disco-vertébrales</label>
+                                        <select class="form-select" id="co-borrower-spinal">
+                                            <option value="no">Non</option>
+                                            <option value="yes-hospitalization">Oui, avec condition d'hospitalisation</option>
+                                            <option value="yes-no-hospitalization" selected>Oui, sans condition d'hospitalisation</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Maladies psychiques</label>
+                                        <select class="form-select" id="co-borrower-mental">
+                                            <option value="no">Non</option>
+                                            <option value="yes-hospitalization">Oui, avec condition d'hospitalisation</option>
+                                            <option value="yes-no-hospitalization" selected>Oui, sans condition d'hospitalisation</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-money-bill-wave"></i>
+                                Frais de distribution
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Emprunteur</label>
+                                    <div style="display: flex; align-items: center;">
+                                        <input type="number" class="form-input" id="borrower-fees" value="490.00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                        <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Co-emprunteur</label>
+                                    <div style="display: flex; align-items: center;">
+                                        <input type="number" class="form-input" id="co-borrower-fees" value="490.00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                                        <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-comment-dots"></i>
+                                Commentaire
+                            </h3>
+                            <div class="form-group">
+                                <label class="form-label">Informations supplémentaires</label>
+                                <textarea class="form-textarea" id="loan-comment" rows="4" placeholder="Ajoutez ici tout commentaire pertinent..."></textarea>
+                                <div class="form-hint">
+                                    Article 8 RGPD : Il est interdit de collecter ou traiter des données à caractère personnel qui font apparaitre, directement ou indirectement des origines raciales ou ethniques, les opinions politiques, philosophiques ou religieuses ou l'appartenance syndicale des personnes ou qui sont relatives à la santé ou la vie sexuelle de celles-ci.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" id="prev-step-3">
+                                <i class="fas fa-arrow-left"></i> Précédent
+                            </button>
+                            <button type="button" class="btn btn-primary" id="next-step-3">
+                                Suivant <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4: Validation finale -->
+                    <div class="form-step" id="step-4">
+                        <div class="step-header">
+                            <h2 class="step-title">
+                                <span class="step-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                                Validation finale
+                            </h2>
+                            <p class="step-description">Vérifiez les informations et créez le nouveau projet</p>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-eye"></i>
+                                Récapitulatif
+                            </h3>
+                            
+                            <div id="summary-content" style="background-color: var(--light); padding: 20px; border-radius: var(--radius);">
+                                <!-- Le récapitulatif sera généré dynamiquement -->
+                                <div style="text-align: center; padding: 30px; color: var(--gray);">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 15px;"></i>
+                                    <div>Chargement du récapitulatif...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-bell"></i>
+                                Notifications
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="notify-client" checked>
+                                        <label for="notify-client">Envoyer un email de confirmation au client</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="notify-team" checked>
+                                        <label for="notify-team">Notifier l'équipe commerciale</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="create-reminder" checked>
+                                        <label for="create-reminder">Créer un rappel pour le suivi</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" id="prev-step-4">
+                                <i class="fas fa-arrow-left"></i> Précédent
+                            </button>
+                            <div style="display: flex; gap: 10px;">
+                                <button type="button" class="btn btn-success" id="save-project">
+                                    <i class="fas fa-save"></i> Enregistrer
+                                </button>
+                                <button type="button" class="btn btn-info" id="save-and-view-project">
+                                    <i class="fas fa-eye"></i> Enregistrer et voir offres
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Projet créé -->
+    <div class="modal-overlay" id="project-created-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Projet créé avec succès</h3>
+                <button class="modal-close" id="close-project-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--loan-light); color: var(--loan-color); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 20px;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px; color: var(--dark);" id="project-title">Projet #456 créé</h3>
+                    <p style="color: var(--gray); margin-bottom: 20px;">
+                        Le nouveau projet d'assurance emprunteur a été créé avec succès et est maintenant prêt pour le traitement.
+                    </p>
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: var(--radius); margin-top: 20px; text-align: left;">
+                        <h4 style="margin-bottom: 10px; color: var(--dark);">Prochaines étapes recommandées :</h4>
+                        <ul style="color: var(--dark); font-size: 13px; line-height: 1.8;">
+                            <li>Consulter les offres disponibles pour ce projet</li>
+                            <li>Planifier un rendez-vous de suivi avec le client</li>
+                            <li>Compléter le dossier avec les documents nécessaires</li>
+                            <li>Mettre à jour le tableau de bord des projets</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="view-project-btn" style="width: 100%;">Voir le projet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Offres disponibles -->
+    <div class="modal-overlay" id="offers-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Offres disponibles</h3>
+                <button class="modal-close" id="close-offers-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 10px 0;">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--loan-light); color: var(--loan-color); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px; color: var(--dark);">3 offres correspondantes</h3>
+                    <p style="color: var(--gray); margin-bottom: 20px;">
+                        Voici les offres disponibles correspondant à votre projet.
+                    </p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <div class="guarantee-item" style="margin-bottom: 15px;">
+                        <div class="guarantee-name">
+                            <i class="fas fa-shield-alt" style="color: var(--loan-color);"></i>
+                            Offre Standard
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                            <div>
+                                <div style="font-weight: 600; color: var(--dark);">AXA Assurance</div>
+                                <div style="font-size: 12px; color: var(--gray);">Garanties complètes</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: var(--loan-color);">42€/mois</div>
+                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;">
+                                    <i class="fas fa-info-circle"></i> Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="guarantee-item" style="margin-bottom: 15px;">
+                        <div class="guarantee-name">
+                            <i class="fas fa-star" style="color: var(--warning);"></i>
+                            Offre Premium
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                            <div>
+                                <div style="font-weight: 600; color: var(--dark);">Generali</div>
+                                <div style="font-size: 12px; color: var(--gray);">Garanties étendues + chômage</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: var(--loan-color);">58€/mois</div>
+                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;">
+                                    <i class="fas fa-info-circle"></i> Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="guarantee-item">
+                        <div class="guarantee-name">
+                            <i class="fas fa-gem" style="color: var(--info);"></i>
+                            Offre Économique
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                            <div>
+                                <div style="font-weight: 600; color: var(--dark);">MMA</div>
+                                <div style="font-size: 12px; color: var(--gray);">Garanties de base</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: var(--loan-color);">35€/mois</div>
+                                <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;">
+                                    <i class="fas fa-info-circle"></i> Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="close-offers-btn">Fermer</button>
+                <button class="btn btn-primary" id="compare-offers-btn">Comparer les offres</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentStep = 1;
+        let loans = [];
+        let hasBorrower = false;
+        let hasCoBorrower = false;
+        let projectId = Math.floor(Math.random() * 900) + 100;
+        let saveAction = 'save'; // 'save' ou 'save-and-view'
+
+        // Initialisation de l'interface
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurer le switcher pour le type de contact
+            setupContactTypeSwitcher();
+            
+            // Configurer les événements pour ajouter emprunteur/co-emprunteur/prêt
+            document.getElementById('add-borrower-btn').addEventListener('click', function() {
+                toggleBorrower();
+            });
+            
+            document.getElementById('add-co-borrower-btn').addEventListener('click', function() {
+                toggleCoBorrower();
+            });
+            
+            document.getElementById('add-loan-btn').addEventListener('click', function() {
+                addLoan();
+            });
+            
+            // Gérer la navigation entre les étapes
+            setupStepNavigation();
+            
+            // Gérer les boutons d'enregistrement (étape 4 uniquement)
+            document.getElementById('save-project').addEventListener('click', function(e) {
+                e.preventDefault();
+                saveAction = 'save';
+                if (validateStep4()) {
+                    handleFormSubmit(e);
+                }
+            });
+            
+            document.getElementById('save-and-view-project').addEventListener('click', function(e) {
+                e.preventDefault();
+                saveAction = 'save-and-view';
+                if (validateStep4()) {
+                    handleFormSubmit(e);
+                }
+            });
+            
+            // Gérer les modals
+            document.getElementById('close-project-modal').addEventListener('click', function() {
+                document.getElementById('project-created-modal').classList.remove('active');
+                resetForm();
+            });
+            
+            document.getElementById('close-offers-modal').addEventListener('click', function() {
+                document.getElementById('offers-modal').classList.remove('active');
+            });
+            
+            document.getElementById('close-offers-btn').addEventListener('click', function() {
+                document.getElementById('offers-modal').classList.remove('active');
+            });
+            
+            document.getElementById('compare-offers-btn').addEventListener('click', function() {
+                showToast('Comparaison', 'Comparaison des offres en cours', 'info');
+                document.getElementById('offers-modal').classList.remove('active');
+            });
+            
+            document.getElementById('view-project-btn').addEventListener('click', function() {
+                showToast('Projet', 'Ouverture du projet créé', 'info');
+                document.getElementById('project-created-modal').classList.remove('active');
+                resetForm();
+                setTimeout(() => {
+                    window.location.href = 'emprunteur.html';
+                }, 500);
+            });
+            
+            // Gérer le menu mobile
+            document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+                document.querySelector('.sidebar').classList.toggle('mobile-open');
+            });
+            
+            // Gérer le dropdown du profil
+            document.getElementById('user-profile-dropdown').addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.getElementById('user-dropdown').classList.toggle('active');
+            });
+            
+            // Fermer les dropdowns en cliquant ailleurs
+            document.addEventListener('click', function() {
+                document.getElementById('user-dropdown').classList.remove('active');
+            });
+            
+            // Gérer le plein écran
+            document.getElementById('fullscreen-toggle').addEventListener('click', toggleFullscreen);
+            
+            // Améliorer l'expérience des sélections
+            enhanceSelectExperience();
+            
+            // Ajouter des animations aux garanties
+            setupGuaranteeAnimations();
+        });
+
+        // Fonction pour configurer le switcher de type de contact
+        function setupContactTypeSwitcher() {
+            const switcherBtns = document.querySelectorAll('.contact-type-btn');
+            const individualFields = document.getElementById('individual-fields');
+            const companyFields = document.getElementById('company-fields');
+            
+            switcherBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    
+                    // Retirer la classe active de tous les boutons
+                    switcherBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Gérer l'animation de transition
+                    if (type === 'individual') {
+                        individualFields.classList.add('active');
+                        setTimeout(() => {
+                            companyFields.classList.remove('active');
+                        }, 10);
+                    } else {
+                        companyFields.classList.add('active');
+                        setTimeout(() => {
+                            individualFields.classList.remove('active');
+                        }, 10);
+                    }
+                });
+            });
+        }
+
+        // Fonction pour basculer l'affichage de l'emprunteur
+        function toggleBorrower() {
+            hasBorrower = !hasBorrower;
+            const content = document.getElementById('borrower-content');
+            const btn = document.getElementById('add-borrower-btn');
+            
+            if (hasBorrower) {
+                content.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-minus"></i> Supprimer';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-danger');
+            } else {
+                content.style.display = 'none';
+                btn.innerHTML = '<i class="fas fa-plus"></i> Ajouter';
+                btn.classList.remove('btn-danger');
+                btn.classList.add('btn-primary');
+            }
+        }
+
+        // Fonction pour basculer l'affichage du co-emprunteur
+        function toggleCoBorrower() {
+            hasCoBorrower = !hasCoBorrower;
+            const content = document.getElementById('co-borrower-content');
+            const guarantees = document.getElementById('co-borrower-guarantees');
+            const btn = document.getElementById('add-co-borrower-btn');
+            
+            if (hasCoBorrower) {
+                content.style.display = 'block';
+                guarantees.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-minus"></i> Supprimer';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-danger');
+            } else {
+                content.style.display = 'none';
+                guarantees.style.display = 'none';
+                btn.innerHTML = '<i class="fas fa-plus"></i> Ajouter';
+                btn.classList.remove('btn-danger');
+                btn.classList.add('btn-primary');
+            }
+        }
+
+        // Fonction pour configurer la navigation entre les étapes
+        function setupStepNavigation() {
+            // Navigation étape 1
+            document.getElementById('next-step-1').addEventListener('click', function() {
+                if (!validateStep1()) return;
+                goToStep(2);
+            });
+            
+            // Navigation étape 2
+            document.getElementById('prev-step-2').addEventListener('click', function() {
+                goToStep(1);
+            });
+            
+            document.getElementById('next-step-2').addEventListener('click', function() {
+                if (!validateStep2()) return;
+                goToStep(3);
+            });
+            
+            // Navigation étape 3
+            document.getElementById('prev-step-3').addEventListener('click', function() {
+                goToStep(2);
+            });
+            
+            document.getElementById('next-step-3').addEventListener('click', function() {
+                if (!validateStep3()) return;
+                generateSummary();
+                goToStep(4);
+            });
+            
+            // Navigation étape 4
+            document.getElementById('prev-step-4').addEventListener('click', function() {
+                goToStep(3);
+            });
+        }
+
+        // Fonction pour aller à une étape spécifique
+        function goToStep(stepNumber) {
+            // Animation de sortie pour l'étape actuelle
+            const currentStepElement = document.querySelector(`#step-${currentStep}`);
+            currentStepElement.style.transform = 'translateY(-10px)';
+            currentStepElement.style.opacity = '0';
+            
+            // Mettre à jour les indicateurs de progression
+            document.getElementById(`step-indicator-${currentStep}`).classList.remove('active');
+            document.getElementById(`step-indicator-${currentStep}`).classList.add('completed');
+            
+            setTimeout(() => {
+                currentStepElement.classList.remove('active');
+                
+                currentStep = stepNumber;
+                const nextStepElement = document.querySelector(`#step-${currentStep}`);
+                nextStepElement.classList.add('active');
+                document.getElementById(`step-indicator-${currentStep}`).classList.add('active');
+                
+                // Réinitialiser l'animation pour la prochaine étape
+                setTimeout(() => {
+                    nextStepElement.style.transform = '';
+                    nextStepElement.style.opacity = '';
+                }, 50);
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        // Fonction pour valider l'étape 1
+        function validateStep1() {
+            const commercialApproach = document.getElementById('commercial-approach').value;
+            
+            if (!commercialApproach) {
+                showToast('Validation', 'Veuillez sélectionner une démarche commerciale', 'error');
+                document.getElementById('commercial-approach').focus();
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Fonction pour valider l'étape 2
+        function validateStep2() {
+            const activeSwitcher = document.querySelector('.contact-type-btn.active');
+            const contactType = activeSwitcher ? activeSwitcher.getAttribute('data-type') : 'individual';
+            const zipCode = document.getElementById('zip-code').value;
+            const city = document.getElementById('city').value;
+            const country = document.getElementById('country').value;
+            
+            if (contactType === 'individual') {
+                const lastName = document.getElementById('individual-last-name').value;
+                if (!lastName) {
+                    showToast('Validation', 'Veuillez saisir le nom de famille', 'error');
+                    document.getElementById('individual-last-name').focus();
+                    return false;
+                }
+            } else {
+                const companyName = document.getElementById('company-name').value;
+                if (!companyName) {
+                    showToast('Validation', 'Veuillez saisir la raison sociale', 'error');
+                    document.getElementById('company-name').focus();
+                    return false;
+                }
+            }
+            
+            if (!zipCode || !city || !country) {
+                showToast('Validation', 'Veuillez remplir tous les champs obligatoires', 'error');
+                
+                if (!zipCode) document.getElementById('zip-code').focus();
+                else if (!city) document.getElementById('city').focus();
+                
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Fonction pour valider l'étape 3
+        function validateStep3() {
+            if (hasBorrower) {
+                const borrowerQuotity = document.getElementById('borrower-quotity').value;
+                if (!borrowerQuotity || borrowerQuotity < 0 || borrowerQuotity > 100) {
+                    showToast('Validation', 'La quotité de l\'emprunteur doit être comprise entre 0 et 100%', 'error');
+                    document.getElementById('borrower-quotity').focus();
+                    return false;
+                }
+            }
+            
+            if (hasCoBorrower) {
+                const coBorrowerQuotity = document.getElementById('co-borrower-quotity').value;
+                if (!coBorrowerQuotity || coBorrowerQuotity < 0 || coBorrowerQuotity > 100) {
+                    showToast('Validation', 'La quotité du co-emprunteur doit être comprise entre 0 et 100%', 'error');
+                    document.getElementById('co-borrower-quotity').focus();
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        // Fonction pour ajouter un prêt
+        function addLoan() {
+            const loanId = loans.length + 1;
+            
+            if (loanId === 1) {
+                // Afficher le premier prêt
+                document.getElementById('loan-content-1').style.display = 'block';
+                document.getElementById('add-loan-btn').textContent = 'Ajouter un autre prêt';
+                loans.push({ id: 1 });
+                return;
+            }
+            
+            const loanSection = document.createElement('div');
+            loanSection.className = 'loan-section';
+            loanSection.id = `loan-section-${loanId}`;
+            
+            loanSection.innerHTML = `
+                <div class="loan-header">
+                    <h3 class="loan-title">
+                        <i class="fas fa-home"></i>
+                        Prêt ${loanId}
+                    </h3>
+                    <button type="button" class="remove-loan" data-id="${loanId}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Type de prêt</label>
+                        <select class="form-select" id="loan${loanId}-type">
+                            <option value="">- Choisir -</option>
+                            <option value="mortgage">Prêt immobilier</option>
+                            <option value="consumer">Crédit à la consommation</option>
+                            <option value="professional">Prêt professionnel</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Capital restant dû</label>
+                        <div style="display: flex; align-items: center;">
+                            <input type="number" class="form-input" id="loan${loanId}-outstanding" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">€</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Taux du prêt</label>
+                        <div style="display: flex; align-items: center;">
+                            <input type="number" class="form-input" id="loan${loanId}-rate" placeholder="0,00" step="0.01" style="border-radius: 6px 0 0 6px;">
+                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Durée restante</label>
+                        <div style="display: flex; align-items: center;">
+                            <input type="number" class="form-input" id="loan${loanId}-duration" placeholder="0" style="border-radius: 6px 0 0 6px;">
+                            <div style="background-color: var(--light-gray); padding: 10px 12px; border: 1px solid var(--border); border-left: none; border-radius: 0 6px 6px 0; color: var(--gray);">mois</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Date de début</label>
+                        <input type="date" class="form-input" id="loan${loanId}-start-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Date de fin</label>
+                        <input type="date" class="form-input" id="loan${loanId}-end-date">
+                    </div>
+                </div>
+            `;
+            
+            const loansContainer = document.querySelector('.form-step#step-3');
+            const addLoanBtn = document.getElementById('add-loan-btn');
+            loansContainer.insertBefore(loanSection, addLoanBtn.parentNode);
+            
+            loans.push({ id: loanId, element: loanSection });
+            
+            loanSection.querySelector('.remove-loan').addEventListener('click', function() {
+                const id = parseInt(this.getAttribute('data-id'));
+                removeLoan(id);
+            });
+        }
+
+        // Fonction pour supprimer un prêt
+        function removeLoan(id) {
+            if (id === 1) {
+                document.getElementById('loan-content-1').style.display = 'none';
+                document.getElementById('add-loan-btn').innerHTML = '<i class="fas fa-plus"></i> Ajouter un prêt';
+                return;
+            }
+            
+            const loanIndex = loans.findIndex(loan => loan.id === id);
+            if (loanIndex !== -1) {
+                const loan = loans[loanIndex];
+                if (loan.element && loan.element.parentNode) {
+                    // Animation de suppression
+                    loan.element.style.transform = 'scale(0.95)';
+                    loan.element.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        loan.element.parentNode.removeChild(loan.element);
+                    }, 300);
+                }
+                loans.splice(loanIndex, 1);
+                
+                loans.forEach((loan, index) => {
+                    loan.id = index + 1;
+                    if (loan.element) {
+                        const title = loan.element.querySelector('.loan-title');
+                        if (title) {
+                            title.innerHTML = `<i class="fas fa-home"></i> Prêt ${loan.id}`;
+                        }
+                        
+                        const fields = loan.element.querySelectorAll('[id^="loan"]');
+                        fields.forEach(field => {
+                            const oldId = field.id;
+                            const newId = oldId.replace(/loan\d+/, `loan${loan.id}`);
+                            field.id = newId;
+                        });
+                        
+                        const removeBtn = loan.element.querySelector('.remove-loan');
+                        if (removeBtn) {
+                            removeBtn.setAttribute('data-id', loan.id);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Fonction pour générer le récapitulatif
+        function generateSummary() {
+            const summaryContainer = document.getElementById('summary-content');
+            const formData = collectFormData();
+            const effectiveDate = new Date(formData.general.effectiveDate);
+            const formattedDate = effectiveDate.toLocaleDateString('fr-FR');
+            
+            summaryContainer.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 13px;">Informations du projet</h4>
+                        <div style="background-color: white; padding: 15px; border-radius: var(--radius); border: 1px solid var(--border);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--gray);">Démarche:</span>
+                                <span style="font-weight: 500;">${getCommercialApproachLabel(formData.general.commercialApproach)}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--gray);">Banque:</span>
+                                <span style="font-weight: 500;">${formData.general.bank || 'Non spécifié'}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--gray);">Projet:</span>
+                                <span style="font-weight: 500;">${formData.general.projectType || 'Non spécifié'}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--gray);">Prioritaire:</span>
+                                <span style="font-weight: 500;">${formData.general.priorityProject ? 'Oui' : 'Non'}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--gray);">Date d'effet:</span>
+                                <span style="font-weight: 500;">${formattedDate}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 13px;">Informations de contact</h4>
+                        <div style="background-color: white; padding: 15px; border-radius: var(--radius); border: 1px solid var(--border);">
+                            <div style="margin-bottom: 10px; font-weight: 500;">${formData.contact.type === 'individual' ? (formData.contact.firstName || '') + ' ' + (formData.contact.lastName || '') : formData.company.name}</div>
+                            <div style="color: var(--gray); font-size: 12px; margin-bottom: 5px;">${formData.contact.address || 'Non renseigné'}</div>
+                            <div style="color: var(--gray); font-size: 12px; margin-bottom: 5px;">${formData.contact.phone1 || 'Non renseigné'}</div>
+                            <div style="color: var(--gray); font-size: 12px;">${formData.contact.email || 'Non renseigné'}</div>
+                        </div>
+                    </div>
+                    
+                    ${hasBorrower ? `
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 13px;">Emprunteur</h4>
+                        <div style="background-color: white; padding: 15px; border-radius: var(--radius); border: 1px solid var(--border);">
+                            <div style="font-weight: 500; margin-bottom: 5px;">${formData.borrower.firstName || ''} ${formData.borrower.lastName || ''}</div>
+                            <div style="color: var(--gray); font-size: 12px; margin-bottom: 3px;">${formData.borrower.profession || 'Non renseigné'}</div>
+                            <div style="color: var(--gray); font-size: 12px; margin-bottom: 3px;">Quotité: ${formData.borrower.quotity || 0}%</div>
+                            <div style="color: var(--gray); font-size: 12px;">Garanties: ${formData.borrower.guarantees.filter(g => g.selected).length}</div>
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    ${hasCoBorrower ? `
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 13px;">Co-emprunteur</h4>
+                        <div style="background-color: white; padding: 15px; border-radius: var(--radius); border: 1px solid var(--border);">
+                            <div style="font-weight: 500; margin-bottom: 5px;">${formData.coBorrower.firstName || ''} ${formData.coBorrower.lastName || ''}</div>
+                            <div style="color: var(--gray); font-size: 12px; margin-bottom: 3px;">${formData.coBorrower.profession || 'Non renseigné'}</div>
+                            <div style="color: var(--gray); font-size: 12px; margin-bottom: 3px;">Quotité: ${formData.coBorrower.quotity || 0}%</div>
+                            <div style="color: var(--gray); font-size: 12px;">Garanties: ${formData.coBorrower.guarantees.filter(g => g.selected).length}</div>
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 13px;">Prêts (${formData.loans.length})</h4>
+                        <div style="background-color: white; padding: 15px; border-radius: var(--radius); border: 1px solid var(--border);">
+                            ${formData.loans.map((loan, index) => `
+                                <div style="margin-bottom: ${index < formData.loans.length - 1 ? '10px' : '0'};">
+                                    <div style="font-weight: 500; font-size: 12px; margin-bottom: 3px;">Prêt ${index + 1}: ${loan.type || 'Non spécifié'}</div>
+                                    <div style="color: var(--gray); font-size: 11px;">Capital: ${loan.outstanding ? loan.outstanding + '€' : 'Non renseigné'}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                ${formData.comment ? `
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 13px;">Commentaire</h4>
+                        <div style="background-color: white; padding: 15px; border-radius: var(--radius); border: 1px solid var(--border); font-size: 13px; color: var(--dark);">
+                            ${formData.comment}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); text-align: center; color: var(--gray); font-size: 12px;">
+                    <i class="fas fa-info-circle"></i> Projet #${projectId} - Créé le ${new Date().toLocaleDateString('fr-FR')} par Yassine F.
+                </div>
+            `;
+        }
+
+        // Fonction pour obtenir le libellé de la démarche commerciale
+        function getCommercialApproachLabel(value) {
+            const labels = {
+                'new-contract': 'Nouveau contrat',
+                'competitor-switch': 'Reprise d\'un contrat concurrent',
+                'replacement': 'Replacement d\'un contrat du cabinet'
+            };
+            return labels[value] || value;
+        }
+
+        // Fonction pour obtenir le libellé du type de projet
+        function getProjectTypeLabel(value) {
+            const labels = {
+                'ResidencePrincipale': 'Résidence principale',
+                'ResidenceSecondaire': 'Résidence secondaire',
+                'Travaux': 'Travaux immobiliers',
+                'InvestissementLocatifHabitation': 'Investissement locatif pour habitation',
+                'PretProfessionnel': 'Prêt professionnel',
+                'CreditConsommation': 'Crédit à la consommation',
+                'Autre': 'Autre'
+            };
+            return labels[value] || value;
+        }
+
+        // Fonction pour collecter les données du formulaire
+        function collectFormData() {
+            const activeSwitcher = document.querySelector('.contact-type-btn.active');
+            const contactType = activeSwitcher ? activeSwitcher.getAttribute('data-type') : 'individual';
+            
+            const data = {
+                general: {
+                    commercialApproach: document.getElementById('commercial-approach').value,
+                    priorityProject: document.getElementById('priority-project').checked,
+                    effectiveDate: document.getElementById('effective-date').value,
+                    commercial: document.getElementById('commercial-select').value,
+                    subscriber: document.getElementById('subscriber-select').value,
+                    manager: document.getElementById('manager-select').value,
+                    status: document.getElementById('project-status').value,
+                    signatureDate: document.getElementById('signature-date').value,
+                    origin: document.getElementById('project-origin').value,
+                    bank: document.getElementById('bank').value,
+                    projectType: document.getElementById('edit-general-wrapper-project').value
+                },
+                contact: {
+                    type: contactType,
+                    phone1: document.getElementById('phone1').value,
+                    phone2: document.getElementById('phone2').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    addressComplement: document.getElementById('address-complement').value,
+                    zipCode: document.getElementById('zip-code').value,
+                    city: document.getElementById('city').value,
+                    country: document.getElementById('country').value
+                },
+                borrower: {},
+                coBorrower: {},
+                company: {},
+                loans: [],
+                comment: document.getElementById('loan-comment').value
+            };
+            
+            if (contactType === 'individual') {
+                data.contact.title = document.getElementById('individual-title').value;
+                data.contact.lastName = document.getElementById('individual-last-name').value;
+                data.contact.firstName = document.getElementById('individual-first-name').value;
+            } else {
+                data.company.name = document.getElementById('company-name').value;
+                data.company.legalForm = document.getElementById('company-legal-form').value;
+                data.company.creationDate = document.getElementById('company-creation-date').value;
+                data.company.siret = document.getElementById('company-siret').value;
+                data.company.ape = document.getElementById('company-ape').value;
+                data.company.employees = document.getElementById('company-employees').value;
+                data.company.collective = document.getElementById('company-collective').value;
+                data.company.activity = document.getElementById('company-activity').value;
+                data.company.turnover = document.getElementById('company-turnover').value;
+                data.company.function = document.getElementById('company-function').value;
+            }
+            
+            if (hasBorrower) {
+                data.borrower = {
+                    title: document.getElementById('borrower-title').value,
+                    lastName: document.getElementById('borrower-last-name').value,
+                    firstName: document.getElementById('borrower-first-name').value,
+                    email: document.getElementById('borrower-email').value,
+                    birthdate: document.getElementById('borrower-birthdate').value,
+                    maritalStatus: document.getElementById('borrower-marital-status').value,
+                    smoker: document.getElementById('borrower-smoker').value,
+                    professionalCategory: document.getElementById('borrower-professional-category').value,
+                    profession: document.getElementById('borrower-profession').value,
+                    travel: document.getElementById('borrower-travel').value,
+                    handling: document.getElementById('borrower-handling').value,
+                    heightWork: document.getElementById('borrower-height-work').value,
+                    outstanding: document.getElementById('borrower-outstanding').value,
+                    quotity: document.getElementById('borrower-quotity').value,
+                    franchise: document.getElementById('borrower-franchise').value,
+                    spinal: document.getElementById('borrower-spinal').value,
+                    mental: document.getElementById('borrower-mental').value,
+                    fees: document.getElementById('borrower-fees').value,
+                    guarantees: [
+                        { id: 'death', name: 'Décès/PTIA', selected: document.getElementById('borrower-death').checked },
+                        { id: 'ipt', name: 'IPT', selected: document.getElementById('borrower-ipt').checked },
+                        { id: 'itt', name: 'ITT', selected: document.getElementById('borrower-itt').checked },
+                        { id: 'ipp', name: 'IPP', selected: document.getElementById('borrower-ipp').checked },
+                        { id: 'unemployment', name: 'Chômage', selected: document.getElementById('borrower-unemployment').checked }
+                    ]
+                };
+            }
+            
+            if (hasCoBorrower) {
+                data.coBorrower = {
+                    title: document.getElementById('co-borrower-title').value,
+                    lastName: document.getElementById('co-borrower-last-name').value,
+                    firstName: document.getElementById('co-borrower-first-name').value,
+                    email: document.getElementById('co-borrower-email').value,
+                    birthdate: document.getElementById('co-borrower-birthdate').value,
+                    smoker: document.getElementById('co-borrower-smoker').value,
+                    professionalCategory: document.getElementById('co-borrower-professional-category').value,
+                    profession: document.getElementById('co-borrower-profession').value,
+                    travel: document.getElementById('co-borrower-travel').value,
+                    handling: document.getElementById('co-borrower-handling').value,
+                    heightWork: document.getElementById('co-borrower-height-work').value,
+                    outstanding: document.getElementById('co-borrower-outstanding').value,
+                    quotity: document.getElementById('co-borrower-quotity').value,
+                    franchise: document.getElementById('co-borrower-franchise').value,
+                    spinal: document.getElementById('co-borrower-spinal').value,
+                    mental: document.getElementById('co-borrower-mental').value,
+                    fees: document.getElementById('co-borrower-fees').value,
+                    guarantees: [
+                        { id: 'death', name: 'Décès/PTIA', selected: document.getElementById('co-borrower-death').checked },
+                        { id: 'ipt', name: 'IPT', selected: document.getElementById('co-borrower-ipt').checked },
+                        { id: 'itt', name: 'ITT', selected: document.getElementById('co-borrower-itt').checked },
+                        { id: 'ipp', name: 'IPP', selected: document.getElementById('co-borrower-ipp').checked },
+                        { id: 'unemployment', name: 'Chômage', selected: document.getElementById('co-borrower-unemployment').checked }
+                    ]
+                };
+            }
+            
+            loans.forEach(loan => {
+                const loanData = {
+                    id: loan.id,
+                    type: document.getElementById(`loan${loan.id}-type`) ? document.getElementById(`loan${loan.id}-type`).value : '',
+                    outstanding: document.getElementById(`loan${loan.id}-outstanding`) ? document.getElementById(`loan${loan.id}-outstanding`).value : '',
+                    rate: document.getElementById(`loan${loan.id}-rate`) ? document.getElementById(`loan${loan.id}-rate`).value : '',
+                    duration: document.getElementById(`loan${loan.id}-duration`) ? document.getElementById(`loan${loan.id}-duration`).value : '',
+                    startDate: document.getElementById(`loan${loan.id}-start-date`) ? document.getElementById(`loan${loan.id}-start-date`).value : '',
+                    endDate: document.getElementById(`loan${loan.id}-end-date`) ? document.getElementById(`loan${loan.id}-end-date`).value : ''
+                };
+                data.loans.push(loanData);
+            });
+            
+            return data;
+        }
+
+        // Fonction pour gérer la soumission du formulaire (étape 4)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (!validateStep4()) return;
+            
+            const formData = collectFormData();
+            const activeSwitcher = document.querySelector('.contact-type-btn.active');
+            const contactType = activeSwitcher ? activeSwitcher.getAttribute('data-type') : 'individual';
+            const clientName = contactType === 'individual' 
+                ? (formData.contact.firstName || '') + ' ' + (formData.contact.lastName || '')
+                : formData.company.name;
+            
+            document.getElementById('project-title').textContent = `Projet #${projectId} - ${clientName}`;
+            
+            if (saveAction === 'save') {
+                // Juste enregistrer
+                showToast('Projet créé', `Le projet #${projectId} a été créé avec succès`, 'success');
+                document.getElementById('project-created-modal').classList.add('active');
+            } else if (saveAction === 'save-and-view') {
+                // Enregistrer et voir offres
+                showToast('Projet créé', `Le projet #${projectId} a été créé avec succès`, 'success');
+                document.getElementById('project-created-modal').classList.add('active');
+                
+                // Ouvrir les offres après un délai
+                setTimeout(() => {
+                    document.getElementById('project-created-modal').classList.remove('active');
+                    document.getElementById('offers-modal').classList.add('active');
+                }, 1500);
+            }
+        }
+
+        // Fonction pour valider l'étape 4
+        function validateStep4() {
+            const summaryContent = document.getElementById('summary-content');
+            if (!summaryContent || summaryContent.textContent.includes('Chargement')) {
+                showToast('Validation', 'Veuillez attendre le chargement du récapitulatif', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Fonction pour réinitialiser le formulaire
+        function resetForm() {
+            currentStep = 1;
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+                step.style.transform = '';
+                step.style.opacity = '';
+            });
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            document.getElementById('step-1').classList.add('active');
+            document.getElementById('step-indicator-1').classList.add('active');
+            
+            loans = [];
+            hasBorrower = false;
+            hasCoBorrower = false;
+            projectId = Math.floor(Math.random() * 900) + 100;
+            saveAction = 'save';
+            
+            document.getElementById('loan-project-form').reset();
+            
+            // Réinitialiser le switcher de type de contact
+            document.querySelectorAll('.contact-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.contact-type-btn[data-type="individual"]').classList.add('active');
+            
+            document.getElementById('individual-fields').classList.add('active');
+            document.getElementById('company-fields').classList.remove('active');
+            
+            document.getElementById('borrower-content').style.display = 'none';
+            document.getElementById('add-borrower-btn').innerHTML = '<i class="fas fa-plus"></i> Ajouter';
+            document.getElementById('add-borrower-btn').classList.remove('btn-danger');
+            document.getElementById('add-borrower-btn').classList.add('btn-primary');
+            
+            document.getElementById('co-borrower-content').style.display = 'none';
+            document.getElementById('co-borrower-guarantees').style.display = 'none';
+            document.getElementById('add-co-borrower-btn').innerHTML = '<i class="fas fa-plus"></i> Ajouter';
+            document.getElementById('add-co-borrower-btn').classList.remove('btn-danger');
+            document.getElementById('add-co-borrower-btn').classList.add('btn-primary');
+            
+            document.getElementById('loan-content-1').style.display = 'none';
+            document.getElementById('add-loan-btn').innerHTML = '<i class="fas fa-plus"></i> Ajouter un prêt';
+            
+            const loanSections = document.querySelectorAll('.loan-section');
+            for (let i = 1; i < loanSections.length; i++) {
+                if (loanSections[i].parentNode && loanSections[i].id !== 'loan-section-1') {
+                    loanSections[i].parentNode.removeChild(loanSections[i]);
+                }
+            }
+            
+            loans = [];
+            
+            document.getElementById('summary-content').innerHTML = `
+                <div style="text-align: center; padding: 30px; color: var(--gray);">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 15px;"></i>
+                    <div>Chargement du récapitulatif...</div>
+                </div>
+            `;
+            
+            document.getElementById('notify-client').checked = true;
+            document.getElementById('notify-team').checked = true;
+            document.getElementById('create-reminder').checked = true;
+        }
+
+        // Fonction pour afficher une notification
+        function showToast(title, message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: white;
+                border-radius: var(--radius);
+                box-shadow: var(--shadow-lg);
+                padding: 12px 16px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 250px;
+                transform: translateY(100px);
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                z-index: 3000;
+                border-left: 4px solid ${type === 'success' ? 'var(--loan-color)' : type === 'error' ? 'var(--danger)' : 'var(--info)'};
+            `;
+            
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            const iconColor = type === 'success' ? 'var(--loan-color)' : type === 'error' ? 'var(--danger)' : 'var(--info)';
+            
+            toast.innerHTML = `
+                <div style="width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; background-color: ${iconColor}; font-size: 11px;">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 13px; margin-bottom: 3px;">${title}</div>
+                    <div style="font-size: 12px; color: var(--gray);">${message}</div>
+                </div>
+                <button class="toast-close" style="background: none; border: none; color: var(--gray); cursor: pointer; font-size: 16px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateY(0)';
+                toast.style.opacity = '1';
+            }, 10);
+            
+            toast.querySelector('.toast-close').addEventListener('click', function() {
+                toast.style.transform = 'translateY(100px)';
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            });
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateY(100px)';
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(toast)) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        // Fonction pour basculer en mode plein écran
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            const fullscreenToggle = document.getElementById('fullscreen-toggle');
+            const icon = fullscreenToggle.querySelector('i');
+            
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                }
+                icon.className = 'fas fa-compress';
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                icon.className = 'fas fa-expand';
+            }
+        }
+
+        // Fonction pour améliorer l'expérience des sélections
+        function enhanceSelectExperience() {
+            const selects = document.querySelectorAll('.form-select, .form-control.form-select');
+            
+            selects.forEach(select => {
+                // Ajouter un effet de focus
+                select.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                select.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                });
+                
+                // Animation lors de la sélection
+                select.addEventListener('change', function() {
+                    if (this.value) {
+                        this.style.borderColor = 'var(--loan-color)';
+                        setTimeout(() => {
+                            this.style.borderColor = '';
+                        }, 1000);
+                    }
+                });
+            });
+        }
+
+        // Fonction pour configurer les animations des garanties
+        function setupGuaranteeAnimations() {
+            const guaranteeItems = document.querySelectorAll('.guarantee-item');
+            
+            guaranteeItems.forEach(item => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                
+                if (checkbox) {
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            item.classList.add('selected');
+                            item.style.transform = 'translateY(-3px)';
+                            setTimeout(() => {
+                                item.style.transform = '';
+                            }, 300);
+                        } else {
+                            item.classList.remove('selected');
+                        }
+                    });
+                }
+                
+                // Effet au clic sur toute la carte
+                item.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+                        const checkbox = this.querySelector('input[type="checkbox"]');
+                        if (checkbox) {
+                            checkbox.checked = !checkbox.checked;
+                            checkbox.dispatchEvent(new Event('change'));
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
